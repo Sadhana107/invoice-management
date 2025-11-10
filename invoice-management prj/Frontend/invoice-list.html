@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice List - Invoice Management</title>
+  <link rel="stylesheet" href="invoice-list.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Invoices</h2>
+      <ul>
+        <li><a href="create-invoice.html">➕ Create Invoice</a></li>
+        <li class="active"><a href="invoice-list.html">📄 Invoice List</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <h1>Invoice List</h1>
+        <div class="actions">
+          <input type="text" id="search" placeholder="Search invoices..." />
+        </div>
+      </header>
+
+      <section class="table-section">
+        <table id="invoiceTable">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Client Name</th>
+              <th>Contact</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="invoice-list.js"></script>
+</body>
+</html>
+

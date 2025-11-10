@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Invoice - Invoice Management</title>
+  <link rel="stylesheet" href="invoice.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+    .invoice-container { max-width: 900px; margin: auto; background: #fff; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .invoice-table table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    .invoice-table th, .invoice-table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .invoice-table input { width: 100%; padding: 5px; box-sizing: border-box; }
+    #add-line { margin-top: 10px; padding: 5px 10px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 4px; }
+    #add-line:hover { background: #45a049; }
+    .totals-wrap { margin-top: 15px; display: flex; flex-direction: column; align-items: flex-end; font-weight: bold; }
+    .paid-wrap input { width: 150px; padding: 5px; background: #ffffc9; box-sizing: border-box; margin-top: 5px; }
+    .balance-wrap span { margin-top: 5px; }
+    .delete-btn { cursor: pointer; background: #f44336; border: none; color: white; padding: 5px 10px; border-radius: 4px; }
+    .delete-btn:hover { background: #e53935; }
+    .payment-terms textarea { width: 100%; margin-bottom: 5px; padding: 5px; box-sizing: border-box; }
+    .invoice-info .field-group { margin-bottom: 8px; }
+    .invoice-info input, .invoice-info textarea { width: 100%; padding: 5px; margin-bottom: 5px; box-sizing: border-box; }
+    #client-list { border: 1px solid #ccc; max-height: 100px; overflow-y: auto; display: none; position: absolute; background: white; z-index: 10; width: calc(100% - 12px); }
+    #client-list div { padding: 5px; cursor: pointer; }
+    #client-list div:hover { background: #eee; }
+    .relative { position: relative; }
+    /* Initially hide client details fields */
+    .client-details-fields { display: none; }
+  </style>
+</head>
+<body>
+  <div class="invoice-container">
+    <!-- Header -->
+    <header class="invoice-header">
+      <div class="logo-section">
+        <div class="logo-box"><p>Your Logo Here</p></div>
+        <div class="business-info">
+          <input type="text" id="business_name" placeholder="[Business Name]" />
+          <input type="text" placeholder="[Registration Number]" />
+          <input type="text" placeholder="[Business Address]" />
+          <input type="text" placeholder="[City, Region]" />
+          <input type="text" placeholder="Representative: [Name]" />
+          <input type="text" placeholder="Department: [Unit]" />
+        </div>
+      </div>
+    </header>
+    <hr class="divider" />
+    <!-- Bill To + Invoice Details -->
+    <section class="invoice-info">
+      <div class="bill-to">
+        <h3>Bill To</h3>
+        <div class="bill-box relative">
+          <!-- Client Search -->
+          <div class="field-group">
+            <input type="text" id="client_search" placeholder="Search Client Name">
+            <div id="client-list"></div>
+          </div>
+          <!-- Client Details Fields -->
+          <div class="client-details-fields">
+            <div class="field-group">
+              <input type="text" id="client_name" placeholder="Client Name" required>
+            </div>
+            <div class="field-group">
+              <input type="text" id="state_code_buyer" placeholder="Buyer State Code" required>
+            </div>
+            <div class="field-group">
+              <input type="number" id="reference_number" placeholder="Reference Number" required>
+            </div>
+            <div class="field-group">
+              <input type="number" id="contact_info" placeholder="Contact Information" required>
+            </div>
+            <button id="create_client">Create Client</button>
+          </div>
+        </div>
+      </div>
+      <div class="invoice-meta">
+        <table>
+          <tr><td><strong>Invoice Number</strong></td><td><input type="text" value="2001321" /></td></tr>
+          <tr><td><strong>Date</strong></td><td><input type="date" value="2025-10-11" /></td></tr>
+        </table>
+      </div>
+    </section>
+    <!-- Item Table -->
+    <section class="invoice-table">
+      <table id="itemsTable">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Quantity</th>
+            <th>Unit price</th>
+            <th>Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" placeholder="Product 1" /></td>
+            <td><input type="number" value="5" /></td>
+            <td><input type="number" value="100" /></td>
+            <td><input type="text" value="Rs. 500" readonly /></td>
+            <td><button class="delete-btn">🗑</button></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Product 2" /></td>
+            <td><input type="number" value="5" /></td>
+            <td><input type="number" value="100" /></td>
+            <td><input type="text" value="Rs. 500" readonly /></td>
+            <td><button class="delete-btn">🗑</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <button class="add-line" id="add-line">+ Add Line</button>
+    <!-- Totals, Paid, Balance -->
+    <div class="totals-wrap">
+      <table>
+        <tr>
+          <td><strong>Sub Total</strong></td>
+          <td id="sub-total-val">Rs. 0</td>
+        </tr>
+        <tr>
+          <td><strong>CGST</strong></td>
+          <td id="cgst-val">Rs. 0</td>
+        </tr>
+        <tr>
+          <td><strong>SGST</strong></td>
+          <td id="sgst-val">Rs. 0</td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td id="total-val">Rs. 0</td>
+        </tr>
+        <tr>
+          <td><strong>Paid</strong></td>
+          <td><input type="text" id="paid-amount" placeholder="Enter amount" value="0"></td>
+        </tr>
+        <tr>
+          <td><strong>Total Due</strong></td>
+          <td id="balance-val">Rs. 0</td>
+        </tr>
+      </table>
+    </div>
+    <!-- Payment Terms Section -->
+    <section class="payment-terms">
+      <h3>Payment Terms</h3>
+      <div class="terms-box">
+        <textarea placeholder="Payment terms: [Specify your terms]"></textarea>
+        <textarea placeholder="Please reference invoice #[XXX]"></textarea>
+        <textarea placeholder="Contact: [Contact details / phone / email]"></textarea>
+      </div>
+    </section>
+    <button id="save-btn" style="margin-top:15px; padding:8px 12px; font-size:16px;">Save</button>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="create-invoice.js"></script>
+</body>
+</html>          

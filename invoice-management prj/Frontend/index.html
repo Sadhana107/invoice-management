@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- coding by chaithanya-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Management & GST calculator </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--Header / Navbar -->
+    <header>
+        <nav class="navbar section-content">
+            <a href="#" class="nav-logo">
+                <h2 class="logo-text"> Invoice Management & GST calculator </h2>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="create-invoice.html" class="nav-link">Create Invoice </a></li>
+                <li class="nav-item"><a href="invoice-list.html" class="nav-link">Invoice List</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero section -->
+        <section class="hero-section">
+            <div class="section-content">
+                <div class="hero-details">
+                    <h2 class="title" style="font-family: 'sans', serif;">Manage Your GST Invoices Effortlessly</h2>
+                    <h3 class="subtitle">Quickly generate, track, and manage all your business invoices with automatic GST calculation</h3>
+                    <p class="description">Make GST easy with our website. We help you save time, avoid errors, and stay compliant with simple invoicing and automatic tax calculations. 
+                        Trusted, fast, and hassle-free GST management for your business.</p>
+
+                    <div class="buttons">
+                        <a href="login.html" class="button Log-in">Log in</a>
+                        <a href="signin.html" class="button Sign-in">Sign in</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="image/invoice.jpg.png" alt="Hero" class="hero-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Invoice Form Section -->
+        
+    </main>
+
+    <script>
+        document.getElementById('invoiceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target).entries());
+
+            try {
+                const res = await fetch('http://127.0.0.1:5000/create-invoice', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+
+                if (res.ok) {
+                    const invoice = result.invoice;
+                    document.getElementById('cgst-val').textContent = invoice.cgst.toFixed(2);
+                    document.getElementById('sgst-val').textContent = invoice.sgst.toFixed(2);
+                    document.getElementById('igst-val').textContent = invoice.igst.toFixed(2);
+                    document.getElementById('total-val').textContent = invoice.total_amount.toFixed(2);
+                    document.getElementById('totals').style.display = 'block';
+                    alert("Invoice created successfully! ID: " + invoice.id);
+                    e.target.reset();
+                } else {
+                    alert(result.error || "Error creating invoice");
+                }
+            } catch (err) {
+                alert("Network error: " + err.message);
+            }
+        });
+    </script>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

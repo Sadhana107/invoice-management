@@ -1,0 +1,353 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.invoice-container {
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 25px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo-section {
+  display: flex;
+  gap: 20px;
+}
+
+.logo-box {
+  width: 130px;
+  height: 130px;
+  border: 1px solid #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #777;
+  text-align: center;
+}
+
+.business-info input {
+  display: block;
+  border: none;
+  border-bottom: 1px dotted #ccc;
+  margin-bottom: 6px;
+  width: 280px;
+  font-size: 14px;
+  outline: none;
+}
+
+.invoice-title h1 {
+  font-size: 28px;
+  color: #000;
+  font-weight: bold;
+}
+
+.divider {
+  margin: 15px 0;
+  border: none;
+  border-top: 2px solid #000;
+}
+
+/* Invoice Info Section */
+.invoice-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.bill-to h3 {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.bill-box {
+  border: 1px dashed #999;
+  padding: 10px;
+  width: 300px;
+}
+
+.bill-box textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dotted #ccc;
+  resize: none;
+  outline: none;
+  font-size: 16px;
+  margin-bottom: 5px;
+  height: 20px;
+}
+
+.invoice-meta table {
+  border-collapse: collapse;
+  width: 230px;
+}
+
+.invoice-meta td {
+  border: 1px solid #999;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.invoice-meta input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.add-more {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+}
+
+/* Table */
+.invoice-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.invoice-table th {
+  background: #f0f0f0;
+}
+
+.invoice-table input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+/* Payment Terms Section */
+.payment-terms {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f9fafb;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.payment-terms h3 {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.terms-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px dashed #999;
+  padding: 10px;
+  width: 100%;
+  background: #fafafa;
+}
+
+.terms-box textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: #444;
+  background-color: #fffef7;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  transition: all 0.2s ease-in-out;
+}
+
+.terms-box textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  background-color: #fffff9;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.line-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+/* Totals, Paid, Balance Layout */
+.totals-wrap,
+.paid-wrap,
+.balance-wrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    flex-direction: row;
+}
+
+/* Stack vertically for small screens */
+@media (max-width: 800px) {
+  .totals-wrap,
+  .paid-wrap,
+  .balance-wrap {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+.totals-wrap {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+#total-val {
+    margin-left: 10px;
+}
+
+.paid-wrap label {
+    margin-right: 5px;
+}
+
+.paid-wrap input {
+    width: 200px;
+    padding: 4px 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.balance-wrap span {
+    margin-left: 5px;
+    font-size: 16px;
+}
+
+/* Table & invoice layout tweaks */
+.invoice-table {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.invoice-table table {
+  flex: 2 1 0;
+}
+
+@media (max-width: 800px) {
+  .invoice-table {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+#save-btn {
+    background-color: #4CAF50; /* green button */
+    color: white; /* text color */
+    border: none;
+    padding: 10px 20px; /* size */
+    font-size: 16px;
+    border-radius: 6px; /* rounded corners */
+    cursor: pointer;
+    margin-top: 15px; /* spacing from previous section */
+    transition: background-color 0.3s ease;
+    display: center;
+}
+
+#save-btn:hover {
+    background-color: #45a049; /* darker green on hover */
+}
+
+.totals-wrap table {
+  font-weight: normal;
+    width: 300px;
+    border-collapse: collapse;
+}
+
+.totals-wrap th, .totals-wrap td {
+  font-weight:normal;
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.totals-wrap th {
+    background-color: #f0f0f0;
+}
+
+#paid-amount {
+    width: 200px;
+    padding: 5px;
+    box-sizing: border-box;
+    font-size: large;
+}
+
+/* Client search dropdown */
+#client-list { 
+  border: 1px solid #ccc; 
+  max-height: 100px; 
+  overflow-y: auto; 
+  display: none; 
+  position: absolute; 
+  background: white; 
+  z-index: 10; 
+  width: calc(100% - 12px); 
+}
+#client-list div { 
+  padding: 5px; 
+  cursor: pointer; 
+}
+#client-list div:hover { 
+  background: #eee; 
+}
+
+/* Create Client button */
+#create_client { 
+  background: #4CAF50; 
+  color: white; 
+  border: none; 
+  padding: 5px 10px; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  margin-top: 5px; 
+}
+#create_client:hover { 
+  background: #45a049; 
+}
